@@ -290,7 +290,8 @@ exports.createCase = async (req, res) => {
             const missingVenue = [];
             if (!String(venue_name || '').trim()) missingVenue.push({ field: 'venue_name', label: 'Service Venue' });
             if (!String(venue_address || '').trim()) missingVenue.push({ field: 'venue_address', label: 'Full Address' });
-            if (!String(venue_directions || '').trim()) missingVenue.push({ field: 'venue_directions', label: 'Directions' });
+            const trimmedDirections = String(venue_directions || '').trim();
+            if (!trimmedDirections) missingVenue.push({ field: 'venue_directions', label: 'Directions' });
             if (missingVenue.length) {
                 console.warn('⚠️ [POST /api/cases] Rejected - missing venue details:', {
                     user: req.user?.email || 'unknown',
@@ -301,6 +302,18 @@ exports.createCase = async (req, res) => {
                     success: false,
                     error: `Required for a full case submission: ${missingVenue.map(m => m.label).join(', ')}`,
                     field: missingVenue[0].field
+                });
+            }
+            if (trimmedDirections.length < 6) {
+                console.warn('⚠️ [POST /api/cases] Rejected - directions too short:', {
+                    user: req.user?.email || 'unknown',
+                    policy_number,
+                    length: trimmedDirections.length
+                });
+                return res.status(400).json({
+                    success: false,
+                    error: `Directions are too short (${trimmedDirections.length} characters). Minimum is 6 characters.`,
+                    field: 'venue_directions'
                 });
             }
         }

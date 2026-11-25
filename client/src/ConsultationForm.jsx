@@ -8,7 +8,7 @@ import { API_HOST } from './api/config';
 import { saveDraft as saveDraftServer, getDraftByPolicy as getDraftServer, getLastDraft as getLastDraftServer, deleteDraftByPolicy as deleteDraftServer, listDrafts as listDraftsServer, getDraftHistory } from './api/claimDrafts';
 import { validateSAID } from './utils/saIdValidator';
 
-const MIN_DIRECTIONS_LENGTH = 10;
+const MIN_DIRECTIONS_LENGTH = 6;
 
 const DEFAULT_PLAN_DATA = {
   motjha: {
