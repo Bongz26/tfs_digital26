@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thusanang Funeral Services – ERP Practical Assessment</title>
+  <link rel="stylesheet" href="assets/training-style.css" />
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>Thusanang Funeral Services</strong> — ERP Practical Assessment (v1.0)</span>
+    <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <div class="doc-container">
+    <div class="doc-header">
+      <div class="doc-header-left">
+        <img src="assets/logo_final_transparent.png" alt="Thusanang Logo" class="doc-logo" />
+        <div>
+          <p class="company-name">Thusanang Funeral Services</p>
+          <p class="company-tagline">Serving with Dignity • Re tšotella sechaba sa rona</p>
+          <h1 class="doc-title">ERP Practical Assessment</h1>
+          <p style="margin:2px 0 0 0; font-size:9.5pt; color:#4b5563;">Independent Branch Administrator Competency Test</p>
+        </div>
+      </div>
+      <table class="doc-meta-table">
+        <tr><td>Document ID</td><td>TFS-TRN-ASM-004</td></tr>
+        <tr><td>Version</td><td>1.0</td></tr>
+        <tr><td>Date</td><td>2026-12-02</td></tr>
+        <tr><td>Pass Mark</td><td>80% (40 / 50 Marks)</td></tr>
+      </table>
+    </div>
+
+    <table class="erp-table">
+      <tr>
+        <td style="width:20%; font-weight:700; background:#fef2f2;">Candidate Name:</td>
+        <td style="width:30%;"></td>
+        <td style="width:20%; font-weight:700; background:#fef2f2;">Branch:</td>
+        <td style="width:30%;"></td>
+      </tr>
+      <tr>
+        <td style="font-weight:700; background:#fef2f2;">Date:</td>
+        <td></td>
+        <td style="font-weight:700; background:#fef2f2;">Score:</td>
+        <td>______ / 50</td>
+      </tr>
+    </table>
+
+    <div class="callout callout-tip">
+      <span class="callout-title">Instructions</span>
+      Complete all 4 practical tasks independently in the ERP system (or training environment) and answer the short troubleshooting questions in Part B. Duration: <strong>45 minutes</strong>.
+    </div>
+
+    <h1 class="section-heading">Part A: Hands-On System Tasks (40 Marks)</h1>
+
+    <h2>Task 1: Pre-Check &amp; Body Collection Record (8 Marks)</h2>
+    <p>A family reports a death for Policy <code>TEST-9001</code>.</p>
+    <ol>
+      <li>Use <strong>Dashboard → Find Case</strong> to confirm no duplicate case already exists. <em>(2 marks)</em></li>
+      <li>Open <strong>Repatriation Trip Sheet</strong> (<code>/repatriation-trip</code>) and capture the collection using <em>Our Vehicle (Book)</em>, Tag Number <code>TRN-01</code>, From/To addresses, and closing odometer. <em>(6 marks)</em></li>
+    </ol>
+
+    <h2>Task 2: Capture Draft &amp; Confirm Full Case (14 Marks)</h2>
+    <ol>
+      <li>Open <strong>Intake</strong> (<code>/</code>) and capture Section 1 with a valid 13-digit SA ID, Claimant details, and your branch. <em>(4 marks)</em></li>
+      <li>Select a <em>Book</em> plan, set a <strong>Wednesday Intake Day</strong>, and enter Cleansing, Delivery, and Service dates/times. <em>(4 marks)</em></li>
+      <li>Click <strong>Save Draft &amp; Print Receipt</strong>, then reload the draft from <strong>View Saved Drafts</strong>. <em>(2 marks)</em></li>
+      <li>Select Casket Type &amp; Colour, enter Service Venue, GPS Address, and clear Directions (&ge; 6 characters), then click <strong>Confirm &amp; Print Checklist</strong>. <em>(4 marks)</em></li>
+    </ol>
+
+    <h2>Task 3: Vehicle Assignment, Scheduling &amp; Documents (10 Marks)</h2>
+    <ol>
+      <li>Open <strong>Active Cases</strong> (<code>/active-cases</code>) and find your confirmed case. <em>(2 marks)</em></li>
+      <li>Assign 2 vehicles (a <strong>Hearse</strong> and a <strong>Family Car</strong>) with drivers, then update status from <code>Confirmed</code> → <code>In Preparation</code> → <code>Scheduled</code>. <em>(6 marks)</em></li>
+      <li>Open <strong>Case Details</strong> (<code>/cases/:id</code>) and upload a sample document under <em>Attached Documents</em>. <em>(2 marks)</em></li>
+    </ol>
+
+    <h2>Task 4: Stock Check &amp; Inter-Branch Transfer (8 Marks)</h2>
+    <ol>
+      <li>Open <strong>Stock Management</strong> (<code>/stock</code>), filter by your branch, and record the <em>Available</em> quantity of one coffin model. <em>(3 marks)</em></li>
+      <li>Open <strong>Stock Transfers</strong> (<code>/stock-transfers</code>) and create a new transfer request of 1 coffin from Head Office to your branch. <em>(5 marks)</em></li>
+    </ol>
+
+    <h1 class="section-heading">Part B: Short Scenario Questions (10 Marks)</h1>
+    <ol>
+      <li><strong>(2 marks)</strong> A colleague tries to submit a case and gets <em>"Intake day must be a Wednesday"</em>. What did they do wrong and how do they fix it?<br /><div style="height:36px; border-bottom:1px dashed #9ca3af;"></div></li>
+      <li><strong>(2 marks)</strong> Why does the system block changing a case to <em>Scheduled</em> if 0 vehicles are assigned, and when is 1 vehicle allowed?<br /><div style="height:36px; border-bottom:1px dashed #9ca3af;"></div></li>
+      <li><strong>(2 marks)</strong> What should you do if the system shows <code>409 Duplicate case detected</code>?<br /><div style="height:36px; border-bottom:1px dashed #9ca3af;"></div></li>
+      <li><strong>(2 marks)</strong> A user sees <code>401 Unauthorized</code> or is sent back to <code>/login</code>. What happened and what is the fix?<br /><div style="height:36px; border-bottom:1px dashed #9ca3af;"></div></li>
+      <li><strong>(2 marks)</strong> Who is allowed to click <em>Edit Details</em> on a confirmed case, and who can unlock a case whose funeral date has passed?<br /><div style="height:36px; border-bottom:1px dashed #9ca3af;"></div></li>
+    </ol>
+
+    <div class="doc-footer">
+      <span>Thusanang Funeral Services – Internal ERP Training Document</span>
+      <span>Practical Assessment v1.0 • 2026-12-02</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thusanang Funeral Services – ERP Quick Reference Guide</title>
+  <link rel="stylesheet" href="assets/training-style.css" />
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>Thusanang Funeral Services</strong> — ERP Quick Reference Guide (v1.0)</span>
+    <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <div class="doc-container">
+    <div class="doc-header">
+      <div class="doc-header-left">
+        <img src="assets/logo_final_transparent.png" alt="Thusanang Logo" class="doc-logo" />
+        <div>
+          <p class="company-name">Thusanang Funeral Services</p>
+          <p class="company-tagline">Serving with Dignity • Re tšotella sechaba sa rona</p>
+          <h1 class="doc-title">ERP Quick Reference Guide</h1>
+          <p style="margin:2px 0 0 0; font-size:9.5pt; color:#4b5563;">Everyday Desk Guide for Branch Administrators</p>
+        </div>
+      </div>
+      <table class="doc-meta-table">
+        <tr><td>Document ID</td><td>TFS-TRN-QRG-002</td></tr>
+        <tr><td>Version</td><td>1.0</td></tr>
+        <tr><td>Date</td><td>2026-12-02</td></tr>
+        <tr><td>ERP URL</td><td>https://admintfs.onrender.com/</td></tr>
+      </table>
+    </div>
+
+    <h1 class="section-heading">1. Daily Routine at a Glance</h1>
+    <ol>
+      <li><strong>Sign In:</strong> Go to <code>https://admintfs.onrender.com/</code> and sign in with your branch email &amp; password.</li>
+      <li><strong>Check Dashboard (<code>/dashboard</code>):</strong> Review <em>Outstanding Tasks (Drafts &amp; Intakes)</em>, <em>Vehicle Conflicts</em>, and <em>Recent Cases</em>.</li>
+      <li><strong>Check Stock (<code>/stock</code>):</strong> Filter by your branch and review any red <strong>Low Stock Alerts</strong>.</li>
+      <li><strong>Process Cases:</strong> Capture new claims on <strong>Intake (<code>/</code>)</strong>, assign transport on <strong>Active Cases (<code>/active-cases</code>)</strong>, and upload documents on <strong>Case Details (<code>/cases/:id</code>)</strong>.</li>
+    </ol>
+
+    <h1 class="section-heading">2. Where Do I Go For...?</h1>
+    <table class="erp-table">
+      <thead>
+        <tr>
+          <th>I need to...</th>
+          <th>Menu / Page</th>
+          <th>Critical Rules</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Capture a new funeral claim or private case</td><td><strong>Intake</strong> (<code>/</code>)</td><td>13-digit valid SA ID; Intake Day = <strong>Wednesday</strong>; Directions &ge; 6 chars</td></tr>
+        <tr><td>Save an incomplete claim for later</td><td><strong>Intake → Save Draft &amp; Print Receipt</strong></td><td>Requires Cleansing date/time (standard service)</td></tr>
+        <tr><td>Find an existing case or draft</td><td><strong>Dashboard → Find Case</strong> or <strong>Intake → View Saved Drafts</strong></td><td>Always search first to avoid duplicate cases (<code>409</code>)</td></tr>
+        <tr><td>Assign a Hearse / Family Car &amp; Driver</td><td><strong>Active Cases → Assign Vehicle &amp; Driver</strong></td><td>Standard = min <strong>2 vehicles</strong>; Small/Yard Burial = min <strong>1 vehicle</strong></td></tr>
+        <tr><td>Change case status (Confirm / Prep / Schedule)</td><td><strong>Active Cases → Update Status...</strong></td><td>Cannot select <em>Scheduled</em> without required vehicles; Cancel requires reason</td></tr>
+        <tr><td>Print multiple driver trip sheets at once</td><td><strong>Active Cases</strong> (tick checkboxes)</td><td>Click <strong>Print N Receipts</strong> in the bottom-right bar</td></tr>
+        <tr><td>Upload Death Cert / ID / Burial Order</td><td><strong>Case Details → + Upload Document</strong></td><td>Supports <code>.pdf</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code></td></tr>
+        <tr><td>Record body collection / repatriation</td><td><strong>Repatriation Trip</strong> (<code>/repatriation-trip</code>)</td><td>Enter Tag Number, Collection Type, and Closing Odometer</td></tr>
+        <tr><td>Check or adjust coffin / tent / chair stock</td><td><strong>Stock Management</strong> (<code>/stock</code>)</td><td>Available = Stock − Reserved; use <em>Log Usage</em> for coffins</td></tr>
+        <tr><td>Request or receive stock from another branch</td><td><strong>Stock Transfers</strong> (<code>/stock-transfers</code>)</td><td>Pending ➔ Confirm Dispatch ➔ Confirm Receipt</td></tr>
+        <tr><td>Create a supplier order or receive delivery</td><td><strong>Purchase Orders</strong> (<code>/purchase</code>)</td><td>Draft ➔ Send to Supplier ➔ Receive Goods (GRV)</td></tr>
+        <tr><td>Mark family airtime as Sent / Failed</td><td><strong>Airtime Requests</strong> (<code>/airtime-requests</code>)</td><td>Mandatory explanatory <strong>Note</strong> required on status update</td></tr>
+        <tr><td>Reply to WhatsApp customer handover</td><td><strong>Chats</strong> (<code>/whatsapp</code>)</td><td>Reply only when chat badge shows <strong>WAITING</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h1 class="section-heading">3. Case Status Lifecycle</h1>
+    <div class="workflow-box">
+      <div class="flow-row">
+        <div class="flow-step"><strong>Intake</strong>Initial capture</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>Confirmed</strong>Final submit &amp; stock reserved</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>In Preparation</strong>Casket &amp; items ready</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>Scheduled</strong>Vehicles assigned</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>In Progress</strong>Service underway</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>Completed / Archived</strong>Case closed</div>
+      </div>
+    </div>
+
+    <h1 class="section-heading">4. Top 5 Errors &amp; Instant Fixes</h1>
+    <table class="erp-table">
+      <thead>
+        <tr><th>Error</th><th>Fix</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>401 Unauthorized</code> / sent to Login</td><td>Sign in again; your session expired.</td></tr>
+        <tr><td><code>Intake day must be a Wednesday</code></td><td>Select a Wednesday date for Intake Day.</td></tr>
+        <tr><td><code>Missing required fields: Directions</code></td><td>Type at least 6 characters in the <strong>Directions</strong> box (not only in Address).</td></tr>
+        <tr><td><code>No vehicles assigned</code> when scheduling</td><td>Assign 2 vehicles (or toggle <em>Small Service</em> for 1 vehicle) before scheduling.</td></tr>
+        <tr><td><code>409 Duplicate case detected</code></td><td>Search for the existing case on Dashboard instead of creating a new one.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-footer">
+      <span>Thusanang Funeral Services – Internal ERP Training Document</span>
+      <span>Quick Reference Guide v1.0 • 2026-12-02 • Toll Free: 0800 01 4574</span>
+    </div>
+  </div>
+</body>
+</html>

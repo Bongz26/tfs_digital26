@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thusanang Funeral Services – ERP User Training Manual</title>
+  <link rel="stylesheet" href="assets/training-style.css" />
+</head>
+<body>
+
+  <div class="print-bar">
+    <span><strong>Thusanang Funeral Services</strong> — Official ERP User Training Manual (v1.0)</span>
+    <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <div class="doc-container">
+    <!-- HEADER -->
+    <div class="doc-header">
+      <div class="doc-header-left">
+        <img src="assets/logo_final_transparent.png" alt="Thusanang Funeral Services Logo" class="doc-logo" />
+        <div>
+          <p class="company-name">Thusanang Funeral Services</p>
+          <p class="company-tagline">Serving with Dignity • Re tšotella sechaba sa rona • FSP: 11230</p>
+          <h1 class="doc-title">ERP User Training Manual</h1>
+          <p style="margin:2px 0 0 0; font-size:9.5pt; color:#4b5563;">Branch Administrators Official Operations &amp; Systems Guide</p>
+        </div>
+      </div>
+      <table class="doc-meta-table">
+        <tr><td>Document ID</td><td>TFS-TRN-ERP-001</td></tr>
+        <tr><td>Version</td><td>1.0 (Verified System Audit)</td></tr>
+        <tr><td>Preparation Date</td><td>2026-12-02</td></tr>
+        <tr><td>Target Audience</td><td>Branch Administrators</td></tr>
+        <tr><td>ERP Web Address</td><td>https://admintfs.onrender.com/</td></tr>
+      </table>
+    </div>
+
+    <div class="callout callout-flag">
+      <span class="callout-title">📌 Documentation &amp; Screenshot Verification Notice</span>
+      All modules, buttons, field names, validations, and workflows in this manual were verified directly against the live Thusanang ERP codebase. Live browser screenshots could not be captured automatically because Chrome remote debugging was not enabled during audit; clearly marked <strong>Screenshot Insertion Slots</strong> are provided so trainers can paste live screenshots from <code>https://admintfs.onrender.com/</code>. Any operational term without a separate standalone screen (such as a dedicated Mortuary Register screen) is explicitly flagged below.
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#sec1">Section 1: Introduction</a></li>
+      <li><a href="#sec2">Section 2: Access and Navigation</a></li>
+      <li><a href="#sec3">Section 3: ERP Modules (Step-by-Step Guide)</a></li>
+      <li><a href="#sec4">Section 4: Operational Workflows (End-to-End Processes)</a></li>
+      <li><a href="#sec5">Section 5: Branch Administrator Responsibilities</a></li>
+      <li><a href="#sec6">Section 6: Common Problems and Troubleshooting</a></li>
+      <li><a href="#sec7">Section 7: Practical Training Exercises</a></li>
+      <li><a href="#sec8">Section 8: Best Practices</a></li>
+      <li><a href="#sec9">Section 9: Quick Reference Guide</a></li>
+    </ol>
+
+    <!-- SECTION 1 -->
+    <h1 id="sec1" class="section-heading">SECTION 1: Introduction</h1>
+
+    <h2>1.1 What is the Thusanang ERP?</h2>
+    <p>
+      The <strong>Thusanang ERP (Enterprise Resource Planning) System</strong> is the central computerised business system used by Thusanang Funeral Services across all branches and Head Office. Instead of keeping separate paper books, spreadsheets, or WhatsApp messages for claims, coffins, vehicles, drivers, and airtime, everything is recorded in one online system accessed at <strong>https://admintfs.onrender.com/</strong>.
+    </p>
+
+    <h2>1.2 Why the Company Introduced the System</h2>
+    <ul>
+      <li><strong>Eliminate lost paperwork:</strong> Claim forms, draft receipts, supplier orders, and trip sheets are stored safely online.</li>
+      <li><strong>Prevent double-booking and vehicle shortages:</strong> Head Office and branches can see in real time how many funerals are scheduled and which vehicles and drivers are already assigned.</li>
+      <li><strong>Control coffin and funeral stock:</strong> Every confirmed case automatically connects to casket inventory so Head Office knows what stock is available, reserved, or running low.</li>
+      <li><strong>Stop duplicate claims:</strong> The system automatically checks ID numbers, policy numbers, and deceased/claimant details to stop the same funeral from being captured twice.</li>
+    </ul>
+
+    <h2>1.3 Benefits of Using a Centralised ERP</h2>
+    <table class="erp-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Before Centralised ERP</th>
+          <th>With Thusanang ERP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Case Registration</strong></td>
+          <td>Manual forms sent or called through</td>
+          <td>Captured once on the Intake form; generates an automatic <code>THS-YYYY-NNN</code> case number and printable checklists</td>
+        </tr>
+        <tr>
+          <td><strong>Fleet &amp; Drivers</strong></td>
+          <td>Phone calls to check who is driving</td>
+          <td>Live Vehicle Roster &amp; Driver Trip Sheets show every assigned vehicle, driver, and time</td>
+        </tr>
+        <tr>
+          <td><strong>Stock &amp; Coffins</strong></td>
+          <td>Manual counts and unexpected shortages</td>
+          <td>Real-time Available vs. Reserved quantities, Low Stock Alerts, and tracked branch transfers</td>
+        </tr>
+        <tr>
+          <td><strong>Accountability</strong></td>
+          <td>Hard to trace who changed a record</td>
+          <td>Every case has an Activity History (audit log) showing who made changes and when</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>1.4 Importance of Accurate Information and Timely Submissions</h2>
+    <div class="callout callout-important">
+      <span class="callout-title">⚠️ One Mistake Affects Every Department</span>
+      When a Branch Administrator enters an incorrect funeral date, misses the Wednesday Intake Day, enters a wrong South African ID number, or leaves out venue directions, <strong>Head Office, Stock Control, and Fleet Drivers cannot do their jobs</strong>. Always verify every field before clicking <strong>Confirm &amp; Print Checklist</strong>.
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="page-break"></div>
+    <h1 id="sec2" class="section-heading">SECTION 2: Access and Navigation</h1>
+
+    <h2>2.1 How to Access the ERP</h2>
+    <ol>
+      <li>Open <strong>Google Chrome</strong> (recommended) or Microsoft Edge on your branch computer or tablet.</li>
+      <li>Type the official address into the address bar: <strong>https://admintfs.onrender.com/</strong></li>
+      <li>Press <strong>Enter</strong>. If you are not logged in, the system automatically opens the <strong>Sign In</strong> screen.</li>
+    </ol>
+
+    <div class="screenshot-slot">
+      <strong>[INSERT LIVE SCREENSHOT: Login Page — https://admintfs.onrender.com/login]</strong><br />
+      Highlight: Thusanang Logo, Email Address field, Password field (with eye icon), "Forgot your password?" link, and red "Sign In" button.
+    </div>
+
+    <h2>2.2 Login, Password Reset, and Session Timeout</h2>
+    <ol>
+      <li>Enter your assigned <strong>Email Address</strong> (e.g., <code>branch@thusanangfs.co.za</code>).</li>
+      <li>Enter your <strong>Password</strong>. Click the eye icon on the right if you need to check your typing.</li>
+      <li>Click the red <span class="ui-btn">Sign In</span> button. Upon success, the system opens the <strong>Dashboard</strong>.</li>
+      <li><strong>Forgot Password:</strong> Click <em>Forgot your password?</em> on the login screen, enter your email to request a reset link, and follow the link to set a new password (minimum 6 characters).</li>
+      <li><strong>Session Expiry (401 Error):</strong> For security, your login session expires after a period of time. If you see <em>"Your session has expired. Please login again"</em> or get redirected to <code>/login</code>, simply sign in again.</li>
+    </ol>
+
+    <h2>2.3 Understanding the Navigation Menu</h2>
+    <p>Once signed in, the deep-red top navigation bar appears on every operational screen:</p>
+    <table class="erp-table">
+      <thead>
+        <tr>
+          <th>Menu Item</th>
+          <th>URL Path</th>
+          <th>Main Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Intake</strong></td><td><code>/</code></td><td>Capture new claims/cases, save drafts, print receipts, supplier orders, and full checklists</td></tr>
+        <tr><td><strong>Dashboard</strong></td><td><code>/dashboard</code></td><td>Daily overview: upcoming funerals, vehicles needed, drafts/intakes, quick search, and live Saturday roster</td></tr>
+        <tr><td><strong>Active Cases</strong></td><td><code>/active-cases</code></td><td>Track all cases, assign vehicles/drivers, update case status, and batch-print trip sheets</td></tr>
+        <tr><td><strong>📦 Stock Management</strong></td><td><code>/stock</code></td><td>View coffin/tent/chair/grocery stock, log coffin usage, run stock takes, export/email reports</td></tr>
+        <tr><td><strong>🚚 Stock Transfers</strong></td><td><code>/stock-transfers</code></td><td>Request, dispatch, and receive stock transfers between branches and Head Office</td></tr>
+        <tr><td><strong>Purchase Orders</strong></td><td><code>/purchase</code></td><td>Create supplier purchase orders, email suppliers, and receive goods (GRV) into stock</td></tr>
+        <tr><td><strong>Repatriation Trip</strong></td><td><code>/repatriation-trip</code></td><td>Capture body collection/repatriation details, collection type, tag number, and odometer reading</td></tr>
+        <tr><td><strong>Airtime Requests</strong></td><td><code>/airtime-requests</code></td><td>View and process family airtime/electricity requests linked to policies</td></tr>
+        <tr><td><strong>💬 Chats</strong></td><td><code>/whatsapp</code></td><td>Reply to WhatsApp customer chats handed over by the bot and manage sales Leads</td></tr>
+        <tr><td><strong>🎬 Media Studio</strong></td><td><code>/media-studio</code></td><td>Create branded slideshow previews with watermark and music</td></tr>
+        <tr><td><strong>👥 Users</strong> <span class="badge-role">Admin Only</span></td><td><code>/users</code></td><td>Create/deactivate user accounts and manage roles (visible only to Administrators)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2.4 User Account Responsibilities &amp; Security</h2>
+    <ul>
+      <li><strong>Never share your password:</strong> Every action in the ERP (creating a case, changing a status, editing stock) is logged under your email address in the Activity History.</li>
+      <li><strong>Always Sign Out on shared computers:</strong> Click your name/initial badge in the top-right gold circle and click <strong>Sign Out</strong> before leaving your desk.</li>
+      <li><strong>Role-based permissions:</strong> The system supports <code>Admin</code>, <code>Manager</code>, <code>Staff</code>, <code>Stock Manager</code>, and <code>Driver</code> roles. Certain actions—such as editing confirmed case details (<code>Edit Details</code>), unlocking cases whose funeral date has already passed, and managing user accounts—are restricted to <strong>Admin</strong> users.</li>
+    </ul>
+
+    <!-- SECTION 3 -->
+    <div class="page-break"></div>
+    <h1 id="sec3" class="section-heading">SECTION 3: ERP Modules (Step-by-Step Guide)</h1>
+
+    <!-- MODULE 1: INTAKE -->
+    <h2>3.1 Intake / Consultation Form (<code>/</code>)</h2>
+    <p><strong>Purpose:</strong> The primary module used to register a new funeral claim or private case, calculate plan pricing and benefits, save incomplete claims as drafts, and print official checklists and supplier orders.</p>
+    <p><strong>Who uses it &amp; when:</strong> Branch Administrators, immediately when a family/claimant reports a death and sits down for consultation.</p>
+
+    <div class="screenshot-slot">
+      <strong>[INSERT LIVE SCREENSHOT: Intake / Consultation Form — Sections 1 to 6]</strong><br />
+      Highlight: Policy Lookup, Draft buttons ("Load Last", "View Saved Drafts"), Intake Day (Wednesday), Directions box, and bottom action buttons.
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+    <ol>
+      <li><strong>Section 1 – Claim &amp; Deceased Information:</strong>
+        <ul>
+          <li>Use <strong>Load Last</strong> or <strong>View Saved Drafts</strong> if continuing a previously saved claim.</li>
+          <li>Enter <span class="ui-field">Policy Number *</span>, <span class="ui-field">Claim Date *</span>, <span class="ui-field">Deceased Name *</span>, <span class="ui-field">ID Number *</span> (must be a valid 13-digit South African ID with valid date of birth and checksum), <span class="ui-field">Claimant Name *</span>, <span class="ui-field">Contact Details *</span>, and Relation.</li>
+          <li>Select <strong>Branch</strong> (defaults to Head Office or your branch).</li>
+        </ul>
+      </li>
+      <li><strong>Section 2 – Plan Selection &amp; Pricing:</strong>
+        <ul>
+          <li>Choose <strong>Service Type</strong>: <code>Book</code> (policy/plan pricing) or <code>Private</code> (manual total price).</li>
+          <li>For Book cases, select Plan Category (e.g., Motjha, Single, Family, Specials, Pamphlet), Plan Name, Members/Age Bracket, and Benefit Mode (Benefits vs. Cashback / Benefit Exchange).</li>
+          <li>If the plan includes Airtime, enter Network and Number and click <span class="ui-btn">Send Airtime Request</span> if needed immediately.</li>
+        </ul>
+      </li>
+      <li><strong>Section 3 – Schedule Details:</strong>
+        <ul>
+          <li>Select <span class="ui-field">Intake Day (MUST BE A WEDNESDAY) *</span>. The system blocks any date that is not a Wednesday.</li>
+          <li>Click <strong>Show Full Schedule</strong> to enter Cleansing (Ho Hlapisa) date/time, <span class="ui-field">Delivery Date &amp; Time *</span>, <span class="ui-field">Service Date &amp; Time *</span>, and optional Church date/time.</li>
+        </ul>
+      </li>
+      <li><strong>Section 4 – Casket &amp; Venue Details:</strong>
+        <ul>
+          <li>Select <strong>Casket Type</strong> (loaded live from Coffin stock) and <strong>Casket Colour</strong> (for example, <em>Walnut</em> is supported for Pongee and Raised Half View caskets).</li>
+          <li>Enter <span class="ui-field">Service Venue *</span>, <span class="ui-field">Full Address (GPS) *</span>, and <span class="ui-field">Directions *</span> (landmarks/cross streets, <strong>minimum 6 characters</strong>).</li>
+          <li>Enter optional <strong>Burial Place</strong> (e.g., Avalon Cemetery).</li>
+        </ul>
+      </li>
+      <li><strong>Section 5 – Additional Services &amp; Benefits:</strong> Toggle extra chairs, tables, tents, toilets, cow, sheep, tombstone, flower, catering, grocery, bus, or programmes.</li>
+      <li><strong>Section 6 – Sign Off &amp; Action Buttons:</strong>
+        <ul>
+          <li>Enter Office Personnel and Client Name/Dates.</li>
+          <li><span class="ui-btn-gold">Save Draft &amp; Print Receipt</span>: Saves an incomplete claim (<code>claim_draft</code>) to the server and browser storage and prints a receipt. Requires Cleansing date/time for standard service.</li>
+          <li><span class="ui-btn">Print Supplier Order</span>: Prints the supplier order sheet.</li>
+          <li><span class="ui-btn">Confirm &amp; Print Checklist</span>: Submits the final case (status <code>confirmed</code>), reserves casket stock, removes any matching draft, and prints the full checklist.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <!-- MODULE 2: DASHBOARD -->
+    <h2>3.2 Dashboard (<code>/dashboard</code>)</h2>
+    <p><strong>Purpose:</strong> Central operational overview for monitoring workload, finding cases quickly, and viewing the upcoming Saturday Live Roster.</p>
+    <ul>
+      <li><strong>Top KPI Cards:</strong> <em>Upcoming Funerals</em>, <em>Vehicles Needed</em>, <em>Outstanding Tasks</em> (clickable links to <strong>Drafts</strong> and <strong>Intakes</strong>), and <em>Grocery Assigned</em>.</li>
+      <li><strong>Vehicle Conflict Alert:</strong> Displays a red <strong>VEHICLE CONFLICT</strong> banner if <code>Vehicles Needed</code> exceeds available vehicles.</li>
+      <li><strong>Find Case:</strong> Search by Name, ID Number, Policy Number, or Case Number and click <strong>View Details</strong>.</li>
+      <li><strong>Recent Cases &amp; Quick Actions:</strong> Jump directly to <em>Manage Active Cases</em>, <em>View Vehicle Roster</em>, or <em>Check Inventory</em>.</li>
+      <li><strong>Live Roster:</strong> Embedded Saturday <code>VehicleCalendar</code> at the bottom of the page.</li>
+    </ul>
+
+    <!-- MODULE 3: ACTIVE CASES -->
+    <h2>3.3 Active Cases (<code>/active-cases</code>)</h2>
+    <p><strong>Purpose:</strong> Daily management board for tracking case progress from Intake through Completed, assigning vehicles and drivers, and batch-printing driver trip sheets.</p>
+    <ul>
+      <li><strong>Filters:</strong> Toggle <strong>Recent Cases</strong> vs. <strong>Older &gt; 2 Weeks</strong>, filter by <strong>Status</strong> (<code>All Statuses</code>, <code>Intake</code>, <code>Confirmed</code>, <code>In Preparation</code>, <code>Scheduled</code>, <code>In Progress</code>, <code>Completed</code>, <code>Archived</code>, <code>Cancelled</code>), and filter by <strong>From / To</strong> dates.</li>
+      <li><strong>Service Scale Toggle (Yard Burial):</strong> Switch between <code>Standard</code> (requires <strong>2 vehicles</strong> before scheduling) and <code>Small Service</code> (Yard, Stillborn, or Baby funerals — requires <strong>1 vehicle</strong>).</li>
+      <li><strong>Vehicle Readiness Badge:</strong> Automatically warns you in red/orange if vehicles are missing or insufficient before scheduling.</li>
+      <li><strong>Assign Vehicle &amp; Driver:</strong> Click <span class="ui-btn">Assign Vehicle &amp; Driver</span> to assign a fleet vehicle (or tick <em>Hired / 3rd Party Vehicle</em>), select Role (<code>Hearse</code>, <code>Family Car</code>, <code>Lead Car</code>, <code>Bus</code>, <code>Flower Car</code>, <code>Removal / First Call</code>), and pick a Driver.</li>
+      <li><strong>Update Status:</strong> Use the <em>Update Status...</em> dropdown. Moving to <code>Scheduled</code> or <code>In Progress</code> is blocked until the required minimum vehicles are assigned. Cancelling a case requires a mandatory cancellation reason.</li>
+      <li><strong>Batch Printing:</strong> Tick checkboxes on multiple case cards and click <strong>Print N Receipts</strong> in the floating bottom-right bar to print <code>DriverTripSheet</code> pages together.</li>
+      <li><strong>Past-Date Lock:</strong> Once a funeral date has passed, status updates are locked for non-Admin users (<code>⚠ Funeral date has passed</code>).</li>
+    </ul>
+
+    <!-- MODULE 4: CASE DETAILS -->
+    <h2>3.4 Case Details (<code>/cases/:id</code>)</h2>
+    <p><strong>Purpose:</strong> Full record view for a single case, including Deceased/Next-of-Kin info, Plan, Casket &amp; Delivery, Funeral Info, Vehicle &amp; Driver Assignment, Activity History, and Attached Documents.</p>
+    <ul>
+      <li><strong>Admin-Only Editing:</strong> Users with the <code>admin</code> role see <span class="ui-btn">Reprint Case Forms</span> and <span class="ui-btn">Edit Details</span> to correct Next of Kin, Plan, Casket, Dates, Venue, or Branch.</li>
+      <li><strong>Attached Documents:</strong> Any authenticated user can click <span class="ui-btn">+ Upload Document</span> to attach <code>.pdf</code>, <code>.png</code>, <code>.jpg</code>, or <code>.jpeg</code> files (e.g., death certificate, ID copy, burial order).</li>
+      <li><strong>Activity History:</strong> Read-only audit trail showing every creation, status change, and update with user email and timestamp.</li>
+    </ul>
+
+    <!-- MODULE 5: ROSTER & REPATRIATION -->
+    <h2>3.5 Vehicle Roster (<code>/roster</code>) &amp; Repatriation Trip Sheet (<code>/repatriation-trip</code>)</h2>
+    <ul>
+      <li><strong>Vehicle Roster (<code>/roster</code>):</strong> Displays the full <code>VehicleCalendar</code> with <strong>Upcoming</strong>, <strong>Past</strong> (with date range filter), and <strong>Groups</strong> (team view, default <em>This Week</em>) modes.</li>
+      <li><strong>Repatriation Trip Sheet (<code>/repatriation-trip</code>):</strong> Used to record body collection/repatriation details:
+        <ul>
+          <li><strong>Customer Info:</strong> Deceased Name, ID Number, <strong>Tag Number</strong> (e.g. <code>A123</code>), Policy Number, Date of Death, Family Member Name &amp; Number.</li>
+          <li><strong>Collection Type:</strong> <code>Our Vehicle (Book)</code>, <code>Private / Family</code>, <code>EMS / Ambulance</code>, or <code>Police / Forensic</code>. (Vehicle, Driver, Time Out, and Odometer fields hide automatically when non-fleet collection types are selected.)</li>
+          <li><strong>Trip Info:</strong> From/To Location &amp; Address, Closing Odometer (auto-loads last closing reading for the selected vehicle), Time Out, Time In, and <span class="ui-btn">Print</span>.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- MODULE 6: STOCK MANAGEMENT -->
+    <h2>3.6 Stock Management (<code>/stock</code>)</h2>
+    <p><strong>Purpose:</strong> Real-time tracking of coffins/caskets, tents, chairs, groceries, and other items across branches.</p>
+    <ul>
+      <li><strong>Tabs &amp; Alerts:</strong> Filter by <code>All Items</code>, <code>coffin</code>, <code>Coffin Usage</code>, <code>Stock Take History</code>, <code>tent</code>, <code>chair</code>, <code>grocery</code>, or <code>Low Stock</code>, plus <strong>Filter by Branch</strong>. Low stock alerts appear automatically when <code>Available = Stock − Reserved &lt;= Threshold</code>.</li>
+      <li><strong>Actions:</strong> <span class="ui-btn">Add New Item</span>, <span class="ui-btn">Stock Take</span> (max 2 open sessions; requires <em>Your Name *</em>; updates stock on completion), <span class="ui-btn">Export Report</span> (PDF), <span class="ui-btn">Email Daily Report</span>, row <strong>Edit</strong>, <strong>Log Usage</strong> (for coffins, links to a Case Number or logs as unallocated), <strong>Stock</strong>, <strong>+Qty</strong>, and <strong>Threshold</strong>.</li>
+    </ul>
+
+    <!-- MODULE 7: STOCK TRANSFERS -->
+    <h2>3.7 Stock Transfers / Gate Pass (<code>/stock-transfers</code>)</h2>
+    <p><strong>Purpose:</strong> Move coffin stock between branches and Head Office using a tracked Gate Pass workflow.</p>
+    <ul>
+      <li><strong>Create Request:</strong> Click <span class="ui-btn">+ New Transfer Request</span>, choose <strong>From</strong> branch, <strong>To</strong> branch, optional <strong>Driver</strong>, add coffin items and quantities, and submit.</li>
+      <li><strong>Lifecycle Tabs:</strong> <code>Pending / Requests</code> (<strong>Confirm Dispatch</strong> or Cancel) → <code>Outgoing / Dispatch</code> (<code>in_transit</code>; <strong>Confirm Receipt</strong> or Cancel) → <code>Completed / History</code>.</li>
+    </ul>
+    <div class="callout callout-flag">
+      <span class="callout-title">⚑ System Audit Note – Gate Pass Printing</span>
+      The <code>🖨️ Print Gate Pass</code> button triggers the browser print dialog, but in the current build <code>TransferGatePass</code> is not mounted inside <code>StockTransfers.jsx</code>. If a printed Gate Pass prints blank, flag this to IT Support and record the Transfer Number manually until patched.
+    </div>
+
+    <!-- MODULE 8: PURCHASE ORDERS -->
+    <h2>3.8 Purchase Orders &amp; GRV (<code>/purchase</code>)</h2>
+    <p><strong>Purpose:</strong> Order stock from suppliers and receive deliveries (Goods Received Voucher / GRV) into inventory.</p>
+    <ol>
+      <li><strong>Create PO (<code>draft</code>):</strong> Enter required <strong>PO Number *</strong>, <strong>Order Date *</strong>, <strong>Supplier *</strong> (existing or new), <strong>Supplier Email *</strong>, and at least one item with quantity &ge; 1.</li>
+      <li><strong>Send to Supplier (<code>sent</code>):</strong> Edit/add items if needed while in <code>draft</code>, then click <strong>Send to Supplier</strong> (prompts for admin email once and remembers it).</li>
+      <li><strong>Receive Goods / GRV:</strong> On <code>sent</code> or <code>partial</code> orders, click <strong>Receive Goods (GRV)</strong>, enter <strong>Received By *</strong> and quantities received per item, and click <strong>✅ Receive Items</strong> to update inventory.</li>
+    </ol>
+
+    <!-- MODULE 9: AIRTIME, WHATSAPP, MEDIA, BROCHURE, USERS -->
+    <h2>3.9 Airtime Requests, WhatsApp Chat, Media Studio, Brochure &amp; Users</h2>
+    <ul>
+      <li><strong>Airtime Requests (<code>/airtime-requests</code>):</strong> Toggle <em>Active</em> (&lt; 12 days) vs. <em>Archived</em> (&gt; 12 days) and filter by status (<code>Pending</code>, <code>Sent</code>, <code>Failed</code>, <code>Cancelled</code>). Clicking <strong>Mark Sent</strong>, <strong>Mark Failed</strong>, <strong>Reset Pending</strong>, or <strong>Cancel</strong> requires a mandatory explanatory <strong>Note</strong>.</li>
+      <li><strong>WhatsApp Chat &amp; Leads (<code>/whatsapp</code>):</strong> Polls every 5 seconds. In <strong>Chats</strong>, sessions marked <code>WAITING</code> (<code>state === 'agent'</code>) allow you to reply and click <strong>Close &amp; End Chat</strong>; bot-handled chats are read-only. In <strong>Leads</strong>, view sales enquiries, update <em>Funnel Status</em> (<code>new_lead</code>, <code>contacted</code>, <code>p24_awaiting</code>, <code>converted</code>, <code>lost</code>), save <em>Interaction Notes</em>, or click <strong>📋 Copy for Policy24</strong>.</li>
+      <li><strong>User Management (<code>/users</code> – Admin Only):</strong> View user counts, create new users (Full Name, Email, Password min 6 chars, Phone, Role), change roles, Activate/Deactivate accounts, or Delete users (requires typing the exact email to confirm).</li>
+      <li><strong>Media Studio (<code>/media-studio</code>) &amp; Digital Brochure (<code>/brochure</code>):</strong> Publicly accessible marketing tools for slideshow previews and the 8-page interactive flipbook brochure (<code>FSP: 11230 | Toll Free: 080 001 4574</code>).</li>
+    </ul>
+
+    <div class="callout callout-flag">
+      <span class="callout-title">⚑ Audit Clarification: Mortuary Register, Collection Forms &amp; Operations Roster</span>
+      <ul>
+        <li><strong>Collection Forms:</strong> Implemented in the ERP as the <strong>Repatriation Trip Sheet</strong> (<code>/repatriation-trip</code>).</li>
+        <li><strong>Mortuary Register:</strong> There is <strong>no separate standalone "Mortuary Register" page</strong> in the current ERP. Mortuary intake is tracked via <strong>Intake Day (Wednesday)</strong> on the Intake form, <strong>Tag Number</strong> on the Repatriation Trip Sheet, and filtered via <strong>Active Cases (Status: Intake)</strong> / <strong>Dashboard → Outstanding Tasks → Intakes</strong>. Confirm with management if a dedicated Mortuary Register module is planned.</li>
+        <li><strong>Operations Roster:</strong> Implemented as <strong>Vehicle Roster</strong> (<code>/roster</code>) and the <strong>Live Roster</strong> (<code>VehicleCalendar</code>) on the Dashboard.</li>
+      </ul>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="page-break"></div>
+    <h1 id="sec4" class="section-heading">SECTION 4: Operational Workflows</h1>
+
+    <h2>4.1 End-to-End Funeral Case Workflow</h2>
+    <div class="workflow-box">
+      <div class="flow-row">
+        <div class="flow-step"><strong>1. Collection</strong>Repatriation Trip Sheet (<code>/repatriation-trip</code>): Tag No., Collection Type, Odometer</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>2. Intake / Claim</strong>Consultation Form (<code>/</code>): Policy, SA ID, Wednesday Intake, Plan, Venue &amp; Directions</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>3. Draft or Confirm</strong>Save Draft (Receipt) OR Confirm (<code>confirmed</code> + Stock Reserved)</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>4. Preparation</strong>Active Cases (<code>/active-cases</code>): Upload Docs, move to <code>preparation</code></div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>5. Fleet &amp; Schedule</strong>Assign Vehicles (2 Standard / 1 Yard) ➔ <code>scheduled</code></div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-step"><strong>6. Service &amp; Close</strong>Batch Print Trip Sheets ➔ <code>in_progress</code> ➔ <code>completed</code> ➔ <code>archived</code></div>
+      </div>
+    </div>
+
+    <h2>4.2 How Departments Connect</h2>
+    <ul>
+      <li><strong>Branch Admin (Intake) ➔ Stock Control:</strong> Selecting a Casket Type &amp; Colour on Intake draws options from Stock Management; confirming a case reserves that stock automatically.</li>
+      <li><strong>Branch Admin (Intake) ➔ Airtime Operator:</strong> Ticking Airtime and clicking <em>Send Airtime Request</em> creates a <code>pending</code> item in <code>/airtime-requests</code> for processing.</li>
+      <li><strong>Branch Admin / Head Office ➔ Fleet &amp; Drivers:</strong> Vehicles and drivers assigned on Active Cases or Case Details populate the Live Roster (<code>/roster</code>) and printable <code>DriverTripSheet</code>s with venue directions.</li>
+      <li><strong>Branches ➔ Head Office (Stock Replenishment):</strong> Low-stock branches request transfers via <strong>Stock Transfers</strong> (<code>/stock-transfers</code>), while Head Office replenishes central stock via <strong>Purchase Orders &amp; GRV</strong> (<code>/purchase</code>).</li>
+    </ul>
+
+    <!-- SECTION 5 -->
+    <h1 id="sec5" class="section-heading">SECTION 5: Branch Administrator Responsibilities</h1>
+    <table class="erp-table">
+      <thead>
+        <tr>
+          <th>Responsibility Area</th>
+          <th>Mandatory Standard</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Daily Checks</strong></td>
+          <td>Log in each morning; check Dashboard <strong>Outstanding Tasks (Drafts &amp; Intakes)</strong>, <strong>Vehicle Conflicts</strong>, and <strong>Low Stock Alerts</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Mandatory Capture Fields</strong></td>
+          <td>Claim Date, Policy Number, Deceased Name, valid 13-digit SA ID, Claimant Name &amp; Contact, Wednesday Intake Day, Delivery Date/Time, Service Date/Time, Service Venue, Full Address (GPS), and Directions (min 6 chars).</td>
+        </tr>
+        <tr>
+          <td><strong>Submission Deadlines</strong></td>
+          <td>Capture drafts immediately during family consultation; convert drafts to <strong>Confirmed</strong> cases before Wednesday mortuary intake cutoff and before Head Office finalises the Saturday Vehicle Roster.</td>
+        </tr>
+        <tr>
+          <td><strong>Pre-Submission Verification</strong></td>
+          <td>Verify SA ID checksum, confirm Wednesday Intake Day, confirm Casket Type &amp; Colour match stock, and double-check Directions landmarks.</td>
+        </tr>
+        <tr>
+          <td><strong>Preventing Duplicates</strong></td>
+          <td>Always check <strong>Dashboard → Find Case</strong> or <strong>View Saved Drafts</strong> before starting a new case. Never re-capture an existing case under a slightly different spelling.</td>
+        </tr>
+        <tr>
+          <td><strong>Escalation</strong></td>
+          <td>Escalate <code>409 Duplicate</code> conflicts, past-funeral-date locked edits, or user access issues to a <strong>Head Office Admin</strong>. Escalate low casket stock to Stock Control / Head Office immediately.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 6 -->
+    <div class="page-break"></div>
+    <h1 id="sec6" class="section-heading">SECTION 6: Common Problems and Troubleshooting</h1>
+    <table class="erp-table">
+      <thead>
+        <tr>
+          <th>Error / Symptom</th>
+          <th>Likely Cause</th>
+          <th>How to Resolve</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>401 Unauthorized</code> / Redirected to <code>/login</code></td>
+          <td>Login session expired or user not signed in.</td>
+          <td>Sign in again at <code>/login</code>. Refresh the page if needed.</td>
+        </tr>
+        <tr>
+          <td><code>Intake day must be a Wednesday</code></td>
+          <td>A non-Wednesday date was selected in Intake Day.</td>
+          <td>Pick the correct Wednesday date on the calendar.</td>
+        </tr>
+        <tr>
+          <td><code>Missing required fields: Directions</code> / <code>Directions are too short</code></td>
+          <td>Directions box is empty or has fewer than 6 characters (even if landmarks were typed inside Address).</td>
+          <td>Type clear directions (at least 6 characters, e.g., <em>"Left at Engen, 3rd house green gate"</em>) into the <strong>Directions</strong> box.</td>
+        </tr>
+        <tr>
+          <td>Invalid SA ID error on submit</td>
+          <td>ID is not 13 digits, has an invalid birth date, or fails the SA ID checksum.</td>
+          <td>Verify the 13-digit ID on the client's green ID book / smart card and re-enter without typos.</td>
+        </tr>
+        <tr>
+          <td><code>409 Duplicate case detected</code></td>
+          <td>A non-cancelled case already exists with the same Deceased ID + Policy Number (or Name + Contact within 60 days).</td>
+          <td>Search for the existing case on the Dashboard and open it instead of creating a new one.</td>
+        </tr>
+        <tr>
+          <td>Cannot change status to <strong>Scheduled</strong> (<code>No vehicles assigned</code>)</td>
+          <td>System requires at least <strong>2 vehicles</strong> for Standard service, or <strong>1 vehicle</strong> for Small Service (Yard Burial).</td>
+          <td>Click <strong>Assign Vehicle &amp; Driver</strong> (or toggle <em>Small Service</em> if it is a yard/stillborn/baby funeral), assign the required vehicles, then update status.</td>
+        </tr>
+        <tr>
+          <td>Status dropdown disabled (<code>⚠ Funeral date has passed</code>)</td>
+          <td>The funeral date is in the past; non-Admin users are locked from changing it.</td>
+          <td>Escalate to an <strong>Admin</strong> user to update or close the case.</td>
+        </tr>
+        <tr>
+          <td><code>Edit Details</code> button missing on Case Details</td>
+          <td>Only users with the <code>admin</code> role can edit confirmed case details.</td>
+          <td>Contact a Head Office Admin to make corrections.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 7 -->
+    <h1 id="sec7" class="section-heading">SECTION 7: Practical Training Exercises</h1>
+    <p>Complete these exercises in a training session using sample/test records as directed by your facilitator:</p>
+    <ol>
+      <li><strong>Exercise 1 – Repatriation &amp; Intake Draft:</strong> Open <code>/repatriation-trip</code>, record a collection with Tag Number <code>T-104</code> using <em>Our Vehicle (Book)</em>. Then open Intake (<code>/</code>), enter a valid Wednesday Intake Day and Cleansing date/time, and click <strong>Save Draft &amp; Print Receipt</strong>.</li>
+      <li><strong>Exercise 2 – Confirming a Full Case:</strong> Re-open your saved draft via <strong>View Saved Drafts</strong>. Complete Casket Type &amp; Colour, Service Venue, GPS Address, and Directions (&ge; 6 characters), then click <strong>Confirm &amp; Print Checklist</strong>.</li>
+      <li><strong>Exercise 3 – Fleet Assignment &amp; Scheduling:</strong> Go to <code>/active-cases</code>, locate your new case, observe the red <em>No vehicles assigned</em> badge, assign a <strong>Hearse</strong> and a <strong>Family Car</strong>, and update status through <code>In Preparation</code> → <code>Scheduled</code>.</li>
+      <li><strong>Exercise 4 – Stock &amp; Transfer Check:</strong> Open <code>/stock</code>, filter by your branch, check available vs. reserved coffins, and create a sample transfer request in <code>/stock-transfers</code>.</li>
+    </ol>
+
+    <!-- SECTION 8 -->
+    <h1 id="sec8" class="section-heading">SECTION 8: Best Practices</h1>
+    <ul>
+      <li><strong>Data Accuracy First:</strong> Double-check ID numbers, policy numbers, funeral times, and directions with the family before they leave the branch.</li>
+      <li><strong>Use Drafts Properly:</strong> Save a draft if documents or venue details are incomplete—never enter fake text (such as "TBA" or "12345") just to bypass validation.</li>
+      <li><strong>Attach Supporting Documents:</strong> Upload scanned IDs, death certificates, and burial orders on <strong>Case Details</strong> so Head Office has everything in one place.</li>
+      <li><strong>Protect System Security:</strong> Lock your screen when stepping away and never share login credentials.</li>
+    </ul>
+
+    <!-- SECTION 9 -->
+    <h1 id="sec9" class="section-heading">SECTION 9: Quick Reference Guide (Summary)</h1>
+    <table class="erp-table">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Where to Go</th>
+          <th>Key Rule / Requirement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Register a new claim</td><td><strong>Intake (<code>/</code>)</strong></td><td>Valid 13-digit SA ID; Intake Day = Wednesday; Directions &ge; 6 chars</td></tr>
+        <tr><td>Continue an incomplete claim</td><td><strong>Intake → View Saved Drafts</strong></td><td>Or click <strong>Drafts</strong> on Dashboard</td></tr>
+        <tr><td>Assign vehicles &amp; drivers</td><td><strong>Active Cases</strong> or <strong>Case Details</strong></td><td>Min 2 vehicles (Standard) or 1 vehicle (Small Service / Yard)</td></tr>
+        <tr><td>Update case status</td><td><strong>Active Cases</strong></td><td>Cannot schedule without required vehicles; Cancel requires a reason</td></tr>
+        <tr><td>Upload case documents</td><td><strong>Case Details → Attached Documents</strong></td><td>Accepts <code>.pdf</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code></td></tr>
+        <tr><td>Record body collection</td><td><strong>Repatriation Trip (<code>/repatriation-trip</code>)</strong></td><td>Enter Tag Number, Collection Type, and closing odometer</td></tr>
+        <tr><td>Move stock between branches</td><td><strong>Stock Transfers (<code>/stock-transfers</code>)</strong></td><td>Pending ➔ Confirm Dispatch ➔ Confirm Receipt</td></tr>
+        <tr><td>Process airtime</td><td><strong>Airtime Requests (<code>/airtime-requests</code>)</strong></td><td>Mandatory Note required for any status change</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-footer">
+      <span>Thusanang Funeral Services – Internal ERP Training Document</span>
+      <span>Version 1.0 • Prepared 2026-12-02 • Toll Free: 0800 01 4574</span>
+    </div>
+  </div>
+</body>
+</html>

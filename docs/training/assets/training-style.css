@@ -1,0 +1,352 @@
+/* Thusanang Funeral Services - Official ERP Training Documentation Stylesheet
+   Corporate Identity: Deep Red (#8B1A1A / #991B1B), White (#FFFFFF), Gold (#C59B27 / #CA8A04) */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-center {
+    content: "Thusanang Funeral Services – Internal ERP Training Document | Page " counter(page) " of " counter(pages);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 8.5pt;
+    color: #6b7280;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+  margin: 0;
+  padding: 0;
+  line-height: 1.55;
+  font-size: 10.5pt;
+}
+
+.doc-container {
+  max-width: 960px;
+  margin: 24px auto;
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  border-top: 8px solid #8b1a1a;
+  padding: 40px 48px 56px 48px;
+}
+
+.print-bar {
+  max-width: 960px;
+  margin: 16px auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #7f1d1d;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 6px;
+}
+
+.print-bar button {
+  background: #eab308;
+  color: #7f1d1d;
+  border: none;
+  padding: 8px 18px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 9.5pt;
+}
+
+.print-bar button:hover {
+  background: #facc15;
+}
+
+/* Cover / Header */
+.doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid #c59b27;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+
+.doc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.doc-logo {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.company-name {
+  font-size: 13pt;
+  font-weight: 800;
+  color: #8b1a1a;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.company-tagline {
+  font-size: 9.5pt;
+  color: #b45309;
+  font-weight: 600;
+  margin: 2px 0 0 0;
+}
+
+.doc-title {
+  font-size: 20pt;
+  font-weight: 800;
+  color: #7f1d1d;
+  margin: 6px 0 0 0;
+}
+
+.doc-meta-table {
+  border-collapse: collapse;
+  font-size: 8.8pt;
+  min-width: 240px;
+}
+
+.doc-meta-table td {
+  border: 1px solid #e5e7eb;
+  padding: 4px 10px;
+}
+
+.doc-meta-table td:first-child {
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 700;
+}
+
+/* Headings */
+h1.section-heading {
+  background: linear-gradient(90deg, #8b1a1a 0%, #991b1b 100%);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-left: 6px solid #eab308;
+  font-size: 13.5pt;
+  margin: 32px 0 14px 0;
+  border-radius: 0 4px 4px 0;
+  page-break-after: avoid;
+}
+
+h2 {
+  color: #8b1a1a;
+  border-bottom: 2px solid #fde68a;
+  padding-bottom: 4px;
+  font-size: 12pt;
+  margin: 22px 0 10px 0;
+  page-break-after: avoid;
+}
+
+h3 {
+  color: #7f1d1d;
+  font-size: 10.8pt;
+  margin: 14px 0 6px 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 6px 0 10px 0;
+}
+
+ul, ol {
+  margin: 6px 0 12px 0;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+/* Tables */
+table.erp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px 0;
+  font-size: 9.5pt;
+}
+
+table.erp-table th {
+  background: #8b1a1a;
+  color: #ffffff;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #7f1d1d;
+  font-weight: 700;
+}
+
+table.erp-table td {
+  padding: 7px 10px;
+  border: 1px solid #d1d5db;
+  vertical-align: top;
+}
+
+table.erp-table tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+/* Callouts */
+.callout {
+  padding: 12px 16px;
+  margin: 12px 0 16px 0;
+  border-radius: 4px;
+  font-size: 9.8pt;
+  page-break-inside: avoid;
+}
+
+.callout-important {
+  background: #fef2f2;
+  border-left: 5px solid #991b1b;
+}
+
+.callout-tip {
+  background: #fefce8;
+  border-left: 5px solid #ca8a04;
+}
+
+.callout-flag {
+  background: #fffbeb;
+  border: 1px dashed #d97706;
+  border-left: 5px solid #d97706;
+}
+
+.callout-title {
+  font-weight: 800;
+  color: #7f1d1d;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* UI Elements */
+.ui-btn {
+  display: inline-block;
+  background: #991b1b;
+  color: #ffffff;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+.ui-btn-gold {
+  display: inline-block;
+  background: #ca8a04;
+  color: #ffffff;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+.ui-field {
+  font-weight: 700;
+  color: #111827;
+  background: #f3f4f6;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid #d1d5db;
+  font-size: 9.3pt;
+}
+
+.badge-role {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 8.5pt;
+  font-weight: 700;
+}
+
+/* Screenshot Placeholder */
+.screenshot-slot {
+  border: 2px dashed #c59b27;
+  background: #fffdf5;
+  padding: 16px;
+  text-align: center;
+  margin: 12px 0 16px 0;
+  border-radius: 6px;
+  color: #78350f;
+  font-size: 9.2pt;
+  page-break-inside: avoid;
+}
+
+/* Workflow Diagram */
+.workflow-box {
+  border: 1px solid #e5e7eb;
+  background: #fafafa;
+  padding: 16px;
+  margin: 14px 0 18px 0;
+  border-radius: 6px;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+.flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flow-step {
+  background: #ffffff;
+  border: 2px solid #8b1a1a;
+  border-top: 5px solid #ca8a04;
+  border-radius: 6px;
+  padding: 8px 12px;
+  min-width: 130px;
+  max-width: 170px;
+  font-size: 8.8pt;
+}
+
+.flow-step strong {
+  display: block;
+  color: #8b1a1a;
+  margin-bottom: 2px;
+}
+
+.flow-arrow {
+  font-size: 16pt;
+  font-weight: 800;
+  color: #ca8a04;
+}
+
+.page-break {
+  page-break-before: always;
+}
+
+.doc-footer {
+  margin-top: 36px;
+  padding-top: 12px;
+  border-top: 2px solid #8b1a1a;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5pt;
+  color: #4b5563;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .print-bar {
+    display: none;
+  }
+  .doc-container {
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    border-top: none;
+    max-width: 100%;
+  }
+}
