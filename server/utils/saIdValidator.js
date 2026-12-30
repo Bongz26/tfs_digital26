@@ -1,5 +1,8 @@
-// South African ID number validator (server-side copy of client/src/utils/saIdValidator.js)
-// Format: YYMMDD SSSS C A Z  (13 digits)
+// Identification number validator (server-side copy of client/src/utils/saIdValidator.js)
+// Supports:
+// - South African ID: 13 digits (YYMMDD SSSS C A Z + Luhn checksum)
+// - Lesotho National ID: 12 digits (e.g. 056228252123)
+// - Passport: 6-12 alphanumeric characters (e.g. RC252072)
 
 /**
  * Validate a South African ID number.
@@ -50,4 +53,30 @@ function validateSAID(rawId) {
     return null;
 }
 
-module.exports = { validateSAID };
+/**
+ * Validate an identification number by type.
+ * @param {string} rawId
+ * @param {'sa_id'|'lesotho_id'|'passport'} idType
+ * @returns {string|null}
+ */
+function validateIdentification(rawId, idType = 'sa_id') {
+    const id = String(rawId || '').replace(/\s+/g, '');
+    if (!id) return 'ID / Passport Number is required.';
+
+    if (idType === 'lesotho_id') {
+        if (!/^\d+$/.test(id)) return `Lesotho ID must contain digits only (received "${rawId}").`;
+        if (id.length !== 12) return `Lesotho ID must be 12 digits (${id.length} entered).`;
+        return null;
+    }
+
+    if (idType === 'passport') {
+        if (!/^[A-Za-z0-9]{6,12}$/.test(id)) {
+            return 'Passport Number must be 6 to 12 letters/numbers with no spaces or symbols (e.g. RC252072).';
+        }
+        return null;
+    }
+
+    return validateSAID(id);
+}
+
+module.exports = { validateSAID, validateIdentification };

@@ -1,7 +1,7 @@
 const { query, getClient } = require('../config/db');
 const { notifyCasketUsage, maybeNotifyLowStock } = require('./inventoryController');
 const { findOrCreateInventoryItem } = require('../utils/inventoryHelpers');
-const { validateSAID } = require('../utils/saIdValidator');
+const { validateIdentification } = require('../utils/saIdValidator');
 
 // --- LOOKUP CASE BY IDENTIFIERS ---
 exports.lookupCase = async (req, res) => {
@@ -230,7 +230,7 @@ exports.createCase = async (req, res) => {
         claim_date,
         policy_number,
         benefit_mode,
-        deceased_name, deceased_id, nok_name, nok_contact, nok_relation,
+        deceased_name, deceased_id, deceased_id_type, nok_name, nok_contact, nok_relation,
         plan_category, plan_name, plan_members, plan_age_bracket,
         service_date, service_time,
         funeral_date, funeral_time,
@@ -272,8 +272,8 @@ exports.createCase = async (req, res) => {
             return res.status(400).json({ success: false, error: 'Delivery date and time are required' });
         }
 
-        // ID number validation (SA ID: 13 digits, valid DOB, checksum)
-        const idError = validateSAID(deceased_id);
+        // ID / Passport number validation (SA 13-digit, Lesotho 12-digit, or Passport)
+        const idError = validateIdentification(deceased_id, deceased_id_type || 'sa_id');
         if (idError) {
             console.warn('⚠️ [POST /api/cases] Rejected - invalid deceased_id:', {
                 user: req.user?.email || 'unknown',
@@ -1625,7 +1625,7 @@ exports.updateCaseDetails = async (req, res) => {
     const { id } = req.params;
     const {
         case_number, claim_date, policy_number, benefit_mode,
-        deceased_name, deceased_id, nok_name, nok_contact, nok_relation,
+        deceased_name, deceased_id, deceased_id_type, nok_name, nok_contact, nok_relation,
         plan_category, plan_name, plan_members, plan_age_bracket,
         service_date, service_time, funeral_date, funeral_time,
         church_date, church_time, cleansing_date, cleansing_time,
@@ -1669,7 +1669,7 @@ exports.updateCaseDetails = async (req, res) => {
         const newIdNorm = String(deceased_id || '').replace(/\s+/g, '');
         const oldIdNorm = String(oldValues.deceased_id || '').replace(/\s+/g, '');
         if (newIdNorm && newIdNorm !== oldIdNorm) {
-            const idError = validateSAID(newIdNorm);
+            const idError = validateIdentification(newIdNorm, req.body.deceased_id_type || 'sa_id');
             if (idError) {
                 console.warn('⚠️ [PUT /api/cases/:id] Rejected - invalid deceased_id:', {
                     user: req.user?.email || 'unknown',

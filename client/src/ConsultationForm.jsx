@@ -6,7 +6,7 @@ import { createAirtimeRequest } from './api/sms';
 import { fetchInventory } from './api/inventory';
 import { API_HOST } from './api/config';
 import { saveDraft as saveDraftServer, getDraftByPolicy as getDraftServer, getLastDraft as getLastDraftServer, deleteDraftByPolicy as deleteDraftServer, listDrafts as listDraftsServer, getDraftHistory } from './api/claimDrafts';
-import { validateSAID } from './utils/saIdValidator';
+import { validateIdentification, detectIdType } from './utils/saIdValidator';
 
 const MIN_DIRECTIONS_LENGTH = 6;
 
@@ -432,6 +432,7 @@ const LEGACY_PLAN_MAPPING = {
 
 export default function ConsultationForm() {
   const [plansLoaded, setPlansLoaded] = useState(false);
+  const [idType, setIdType] = useState('sa_id');
 
   useEffect(() => {
     const fetchPlans = async () => {
@@ -1056,9 +1057,9 @@ export default function ConsultationForm() {
       return;
     }
 
-    // ID is optional on a draft, but if entered it must be a valid SA ID
+    // ID is optional on a draft, but if entered it must be valid for the selected ID type
     if (String(form.deceased_id || '').trim()) {
-      const idErr = validateSAID(form.deceased_id);
+      const idErr = validateIdentification(form.deceased_id, idType);
       if (idErr) {
         console.warn('[ConsultationForm] Draft save blocked - invalid ID:', { policy: form.policy_number, deceased_id: form.deceased_id, reason: idErr });
         setMessage(idErr);
@@ -1160,9 +1161,9 @@ export default function ConsultationForm() {
     if (!String(form.nok_contact || '').trim()) missing.push('Contact Details');
 
     if (!String(form.deceased_id || '').trim()) {
-      missing.push('ID Number');
+      missing.push('ID / Passport Number');
     } else {
-      const idErr = validateSAID(form.deceased_id);
+      const idErr = validateIdentification(form.deceased_id, idType);
       if (idErr) errors.push(idErr);
     }
 
@@ -1192,9 +1193,11 @@ export default function ConsultationForm() {
       return;
     }
 
+    const normalizedId = String(form.deceased_id || '').replace(/\s+/g, '');
     const data = {
       ...form,
-      deceased_id: String(form.deceased_id || '').replace(/\s+/g, ''),
+      deceased_id: idType === 'passport' ? normalizedId.toUpperCase() : normalizedId,
+      deceased_id_type: idType,
       total_price: form.service_type === 'book' ? getAutoPrice() : parseFloat(form.total_price) || 0,
       casket_type: form.casket_type,
       venue_lat: null,
@@ -1753,22 +1756,44 @@ export default function ConsultationForm() {
               </div>
               <div><label>Deceased Full Name <span className="text-red-600">*</span></label><input required value={form.deceased_name} onChange={e => handleInputChange('deceased_name', e.target.value)} className="w-full px-4 py-3 border rounded-lg" placeholder="Enter deceased name" /></div>
               <div>
-                <label>ID Number <span className="text-red-600">*</span></label>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label>ID / Passport Number <span className="text-red-600">*</span></label>
+                  <select
+                    value={idType}
+                    onChange={e => setIdType(e.target.value)}
+                    className="text-xs px-2 py-1 border rounded bg-gray-50 font-semibold text-gray-700"
+                    aria-label="ID Type"
+                  >
+                    <option value="sa_id">SA ID (13 digits)</option>
+                    <option value="lesotho_id">Lesotho ID (12 digits)</option>
+                    <option value="passport">Passport Number</option>
+                  </select>
+                </div>
                 {(() => {
                   const idVal = String(form.deceased_id || '').trim();
-                  const idErr = idVal ? validateSAID(idVal) : null;
+                  const effectiveType = idType === 'sa_id' && idVal && detectIdType(idVal) !== 'sa_id' ? idType : idType;
+                  const idErr = idVal ? validateIdentification(idVal, effectiveType) : null;
+                  const placeholderMap = {
+                    sa_id: '13-digit SA ID number',
+                    lesotho_id: '12-digit Lesotho National ID (e.g. 056228252123)',
+                    passport: 'Passport number (e.g. RC252072)'
+                  };
                   return (
                     <>
                       <input
                         value={form.deceased_id}
                         onChange={e => handleInputChange('deceased_id', e.target.value)}
-                        inputMode="numeric"
+                        inputMode={idType === 'passport' ? 'text' : 'numeric'}
                         maxLength={16}
-                        placeholder="13-digit SA ID number"
+                        placeholder={placeholderMap[idType]}
                         className={`w-full px-4 py-3 border rounded-lg ${idErr ? 'border-red-500 bg-red-50' : (idVal ? 'border-green-500' : '')}`}
                       />
                       {idErr && <p className="text-xs text-red-600 mt-1 font-semibold">{idErr}</p>}
-                      {idVal && !idErr && <p className="text-xs text-green-700 mt-1">Valid ID number</p>}
+                      {idVal && !idErr && (
+                        <p className="text-xs text-green-700 mt-1">
+                          Valid {idType === 'lesotho_id' ? 'Lesotho ID' : idType === 'passport' ? 'Passport' : 'SA ID'} number
+                        </p>
+                      )}
                     </>
                   );
                 })()}
